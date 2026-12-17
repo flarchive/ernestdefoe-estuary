@@ -1,0 +1,1 @@
+{"screens":[{"name":"feed","path":"/feed","user":"guest"},{"name":"feed-filtered","path":"/feed?type=garage","user":"guest"},{"name":"admin","path":"/admin#/extension/ernestdefoe-estuary","user":"admin"}]}

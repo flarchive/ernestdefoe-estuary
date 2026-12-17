@@ -1,0 +1,111 @@
+{
+    "name": "ernestdefoe/estuary",
+    "description": "One chronological feed of discussions and of what your extensions publish (Garage builds, Syllabus courses, Callboard calls, Anthology series and chapters), with type filters, for Flarum 2.",
+    "keywords": [
+        "flarum",
+        "flarum-extension",
+        "feed",
+        "activity",
+        "timeline",
+        "homepage"
+    ],
+    "type": "flarum-extension",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Ernest Defoe",
+            "email": "ernestdefoe@gmail.com"
+        }
+    ],
+    "homepage": "https://ernestdefoe.online",
+    "funding": [
+        {
+            "type": "other",
+            "url": "https://buymeacoffee.com/ernestdefoe"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "flarum/core": "^2.0"
+    },
+    "require-dev": {
+        "ernestdefoe/anthology": "^1.3",
+        "ernestdefoe/callboard": "^1.0",
+        "ernestdefoe/flarum-dev-kit": "^1.0",
+        "ernestdefoe/garage": "^1.3",
+        "ernestdefoe/syllabus": "^1.7",
+        "flarum/approval": "^2.0",
+        "flarum/phpstan": "^2.0",
+        "flarum/tags": "^2.0",
+        "flarum/testing": "^2.0",
+        "phpstan/phpstan-strict-rules": "^2.0"
+    },
+    "suggest": {
+        "ernestdefoe/anthology": "New series and chapters in the feed",
+        "ernestdefoe/callboard": "Collaboration calls in the feed",
+        "ernestdefoe/garage": "Published builds in the feed",
+        "ernestdefoe/syllabus": "Published courses in the feed",
+        "flarum/approval": "Discussions waiting for approval stay out of the feed",
+        "flarum/tags": "Discussions in tags hidden from All Discussions stay out of the feed"
+    },
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://git.ernestdefoe.online/api/packages/ernestdefoe/composer"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "ErnestDefoe\\Estuary\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ErnestDefoe\\Estuary\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "flarum-extension": {
+            "title": "Estuary",
+            "category": "feature",
+            "icon": {
+                "name": "fas fa-water",
+                "backgroundColor": "#2f6f8f",
+                "color": "#ffffff"
+            },
+            "optional-dependencies": [
+                "ernestdefoe/anthology",
+                "ernestdefoe/callboard",
+                "ernestdefoe/garage",
+                "ernestdefoe/syllabus",
+                "flarum/approval",
+                "flarum/tags"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "phpstan/extension-installer": false
+        }
+    },
+    "scripts": {
+        "test": [
+            "@test:unit",
+            "@test:integration"
+        ],
+        "test:unit": "phpunit -c tests/phpunit.unit.xml",
+        "test:integration": "phpunit -c tests/phpunit.integration.xml",
+        "test:setup": "@php tests/integration/setup.php",
+        "analyse:phpstan": "phpstan analyse"
+    },
+    "scripts-descriptions": {
+        "test": "Runs all tests.",
+        "test:unit": "Runs the unit tests.",
+        "test:integration": "Runs all integration tests.",
+        "test:setup": "Sets up a database for use with integration tests. Execute this only once.",
+        "analyse:phpstan": "Run static analysis"
+    },
+    "minimum-stability": "beta",
+    "prefer-stable": true
+}
